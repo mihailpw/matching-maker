@@ -1,0 +1,18 @@
+@MatchMakingService_HostAddress = http://localhost:5000
+// @MatchMakingService_HostAddress = http://localhost:5193
+
+### Search for user1
+POST {{MatchMakingService_HostAddress}}/matches/search?userId=user1
+
+### Search for user2
+POST {{MatchMakingService_HostAddress}}/matches/search?userId=user2
+
+### Search for user3
+POST {{MatchMakingService_HostAddress}}/matches/search?userId=user3
+
+### Search for user4
+POST {{MatchMakingService_HostAddress}}/matches/search?userId=user4
+
+### Ask for user1
+GET {{MatchMakingService_HostAddress}}/matches?userId=user1
+Accept: application/json

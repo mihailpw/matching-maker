@@ -1,0 +1,49 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{FC8D0512-85F6-4A1D-B88D-B5D17502F8C4}"
+	ProjectSection(SolutionItems) = preProject
+		..\compose.yaml = ..\compose.yaml
+		MatchMaking.Service.http = MatchMaking.Service.http
+		..\README.md = ..\README.md
+		..\scripts\test_run.py = ..\scripts\test_run.py
+		..\.gitignore = ..\.gitignore
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MatchMaking.Service", "MatchMaking.Service\MatchMaking.Service.csproj", "{C62F8D68-C6AD-446A-8173-29D0B6A4DB55}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MatchMaking.Worker", "MatchMaking.Worker\MatchMaking.Worker.csproj", "{5F1B8A2D-0786-4A01-B290-B64AF907805B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MatchMaking.Infra", "MatchMaking.Infra\MatchMaking.Infra.csproj", "{F649AB5A-BAA6-4757-B872-1EB57385A0C1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MatchMaking.Domain", "MatchMaking.Domain\MatchMaking.Domain.csproj", "{48F123F2-645A-4744-955A-88D601F720E2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common", "Common\Common.csproj", "{CD624452-9282-4D3F-8E4C-D37688724A56}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C62F8D68-C6AD-446A-8173-29D0B6A4DB55}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C62F8D68-C6AD-446A-8173-29D0B6A4DB55}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C62F8D68-C6AD-446A-8173-29D0B6A4DB55}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C62F8D68-C6AD-446A-8173-29D0B6A4DB55}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5F1B8A2D-0786-4A01-B290-B64AF907805B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5F1B8A2D-0786-4A01-B290-B64AF907805B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5F1B8A2D-0786-4A01-B290-B64AF907805B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5F1B8A2D-0786-4A01-B290-B64AF907805B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F649AB5A-BAA6-4757-B872-1EB57385A0C1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F649AB5A-BAA6-4757-B872-1EB57385A0C1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F649AB5A-BAA6-4757-B872-1EB57385A0C1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F649AB5A-BAA6-4757-B872-1EB57385A0C1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{48F123F2-645A-4744-955A-88D601F720E2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{48F123F2-645A-4744-955A-88D601F720E2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{48F123F2-645A-4744-955A-88D601F720E2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{48F123F2-645A-4744-955A-88D601F720E2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CD624452-9282-4D3F-8E4C-D37688724A56}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CD624452-9282-4D3F-8E4C-D37688724A56}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CD624452-9282-4D3F-8E4C-D37688724A56}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CD624452-9282-4D3F-8E4C-D37688724A56}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
