@@ -1,0 +1,117 @@
+﻿services:
+  # Test script run
+  matchmaking.test:
+    image: python:3.12-slim
+    container_name: matchmaking.test
+    volumes:
+      - ./scripts/test_run.py:/app/test_run.py
+    working_dir: /app
+    command: >
+      sh -c "pip install --no-cache-dir requests && python test_run.py"
+    depends_on:
+      - matchmaking.service
+
+  # Service
+  matchmaking.service:
+    image: matchmaking.service
+    build:
+      context: ./src
+      dockerfile: MatchMaking.Service/Dockerfile
+    environment:
+      - DOTNET_RUNNING_IN_CONTAINER=true
+      - Kafka__MatchComplete__BootstrapServers=kafka:9092
+    ports:
+      - "5000:8080"
+      - "5001:8081"
+    depends_on:
+      - kafka
+
+  # Worker
+  matchmaking.worker:
+    image: matchmaking.worker
+    build:
+      context: ./src
+      dockerfile: MatchMaking.Worker/Dockerfile
+    deploy:
+      replicas: 2
+    environment:
+      - DOTNET_RUNNING_IN_CONTAINER=true
+      - Kafka__MatchRequest__BootstrapServers=kafka:9092
+      - Kafka__MatchComplete__BootstrapServers=kafka:9092
+      - Redis__Connection=redis:6379
+    depends_on:
+      - kafka
+      - redis
+
+  # Kafka
+  kafka:
+    image: confluentinc/cp-kafka:7.6.0
+    container_name: kafka
+    ports:
+      - "9092:9092"
+      - "9093:9093"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+
+  kafka-init:
+    image: confluentinc/cp-kafka:7.6.0
+    depends_on:
+      - kafka
+    entrypoint: >
+      bash -c "
+        echo 'Waiting for Kafka...' &&
+        sleep 10 &&
+        kafka-topics --create --if-not-exists --topic match.request --partitions 3 --replication-factor 1 --bootstrap-server kafka:9092 &&
+        kafka-topics --create --if-not-exists --topic match.complete --partitions 2 --replication-factor 1 --bootstrap-server kafka:9092
+      "
+
+  # Kafka UI - http://localhost:8082/
+  kafkaui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafkaui
+    ports:
+      - "8082:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: "local"
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: "kafka:9092"
+    depends_on:
+      - kafka
+
+  # Redis
+  redis:
+    image: redis:7.4
+    container_name: redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+
+  # Redis UI - http://localhost:8083/
+  redis-ui:
+    image: redislabs/redisinsight:2.70.1
+    container_name: redis-ui
+    ports:
+      - "8083:5540"
+    environment:
+      - RIHOSTS_0_NAME=local-redis
+      - RIHOSTS_0_HOST=redis
+      - RIHOSTS_0_PORT=6379
+      - RIHOSTS_0_USERNAME=
+      - RIHOSTS_0_PASSWORD=
+    depends_on:
+      - redis
+
+networks:
+  default:
+    driver: bridge
